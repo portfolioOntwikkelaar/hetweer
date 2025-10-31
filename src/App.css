@@ -4,79 +4,159 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Press Start 2P';
+  font-family: 'Press Start 2P', cursive;
 }
+
+body {
+  overflow-x: hidden;
+}
+
 .App {
-  background: linear-gradient(to bottom, rgb(235,73,24),rgb(244, 197, 204));
   height: 100vh;
   width: 100%;
-}
-.form {
-  align-items: center;
+  background: linear-gradient(145deg, #1a0b05, #2b1006, #4b1a08, #7a2a0c, #b53d12, #e65720);
+  background-size: 400% 400%;
+  animation: fireflow 10s ease infinite;
   display: flex;
-  justify-content: center;
-}
-input {padding: 10px;
-  width: 50%;
+  flex-direction: column;
   align-items: center;
-  margin: 1rem;
+  justify-content: flex-start;
+  padding-top: 4rem;
 }
+
+@keyframes fireflow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* FORM SECTION */
+form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 1rem 2rem;
+  backdrop-filter: blur(5px);
+  margin-bottom: 2rem;
+  transition: 0.3s ease;
+}
+
+form:hover {
+  box-shadow: 0 0 25px rgba(255, 128, 64, 0.5);
+}
+
+input {
+  width: 50%;
+  padding: 12px 16px;
+  margin-right: 1rem;
+  border-radius: 15px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff0e8;
+  font-size: 12px;
+}
+
+input::placeholder {
+  color: #ffc7a8;
+}
+
 button {
-  background-color: transparent;
-  border: 2px solid white;
-  padding: 10px 20px;
-  color:  white;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid #ff7a33;
+  padding: 12px 20px;
+  color: #ffdfc4;
   text-transform: uppercase;
   cursor: pointer;
+  border-radius: 15px;
+  transition: 0.3s;
 }
+
+button:hover {
+  background-color: #ffdfc4;
+  color: #1a0b05;
+  box-shadow: 0 0 20px #ffb37f, 0 0 40px #ff5e00;
+}
+
+/* WEATHER CARD */
 .items {
-  width: 100%;
+  width: 80%;
+  max-width: 600px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: rgba(215, 196, 196, 0.432);
-  border-radius: 50px;
-  padding: 40px;
-  margin-left: 40px;
-  margin-right: 40px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 128, 64, 0.3);
+  border-radius: 30px;
+  padding: 2rem;
+  margin: 1rem auto;
+  backdrop-filter: blur(10px);
+  color: #fff;
+  box-shadow: 0 0 30px rgba(255, 96, 0, 0.4);
+  text-align: center;
 }
-.place {
-  
-  display: flex;
-  flex-direction: column;
-  background-color: rgba(221, 157, 157, 0.432);
-  padding: 40px;
-  align-items: center;
-  border-radius: 50px;
-}
-img {width: 50px;
-margin-bottom: 1rem;
-border-radius: 50px;
 
+.items img {
+  width: 100px;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 10px rgba(255, 128, 64, 0.8));
+  border-radius: 50%;
 }
-.place p {
+
+/* TEXTS */
+p {
   text-transform: uppercase;
-  color: rgb(241, 216, 216);
-  margin: 5px;
-
+  color: #ffdfc4;
+  margin: 8px 0;
+  letter-spacing: 1px;
 }
 
+span {
+  color: #ff6a00;
+  font-weight: bold;
+}
+
+/* CONDITIONS BOX */
 .condition {
   margin-top: 2rem;
-  background-color: rgba(255, 255, 255, 0.171);
+  background-color: rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 30px 40px;
-  border-radius: 30px;
+  padding: 20px 25px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 96, 0, 0.4);
+  width: 100%;
+}
 
-}
 .condition p {
-  color: cornsilk;
-  margin: 2px;
-  text-transform: uppercase;
+  font-size: 10px;
+  margin: 4px 0;
+  color: #fff2e8;
 }
-span {
-  color: orangered;
-  font-weight: bolder;
+
+/* LIGHT PARTICLE ANIMATION */
+.App::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 100px 100px;
+  animation: drift 30s linear infinite;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+@keyframes drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 100px 100px; }
+}
+
+/* Layer fix */
+form, .items {
+  position: relative;
+  z-index: 1;
 }

@@ -31,7 +31,7 @@ function App() {
           <div key={index} >
             <div className='items'>
               <img src={item.current.weather_icons} alt=""  />
-              
+             
               <p>{item.location.country}</p>
               <p>{item.location.region}</p>
               <div className="condition">
@@ -43,6 +43,9 @@ function App() {
                 <p><span>Visibility</span> : {item.current.visibility}</p>
                 <p><span>Is Day?</span> : {item.current.is_day}</p>
                 <p><span>Wind Speed</span> : {item.current.wind_speed}</p>
+<p><span>Wind Dir</span>: {item.current.wind_dir}</p>
+<p><span>Cloud Cover</span>: {item.current.cloudcover}%</p>
+<p><span>Humidity</span>: {item.current.humidity}%</p>
               </div>
               </div>
           </div>
