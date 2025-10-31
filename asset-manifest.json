@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/hetweer/static/css/main.9cd8c6c2.css",
+    "main.js": "/hetweer/static/js/main.0c4729e0.js",
+    "static/js/787.fbd05ed9.chunk.js": "/hetweer/static/js/787.fbd05ed9.chunk.js",
+    "index.html": "/hetweer/index.html",
+    "main.9cd8c6c2.css.map": "/hetweer/static/css/main.9cd8c6c2.css.map",
+    "main.0c4729e0.js.map": "/hetweer/static/js/main.0c4729e0.js.map",
+    "787.fbd05ed9.chunk.js.map": "/hetweer/static/js/787.fbd05ed9.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.9cd8c6c2.css",
+    "static/js/main.0c4729e0.js"
+  ]
+}
